@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensorika - Bitiruvchilar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f6fa;
+            color: #111827;
+            transition: background 0.35s, color 0.25s;
+        }
+
+        /* ====== NAVBAR — always dark ====== */
+        .s-navbar {
+            background: #0d1320;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            padding: 0 32px;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .s-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .s-logo-img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .s-logo-text {
+            font-family: 'Arial Black', 'Arial', sans-serif;
+            font-size: 1.22rem;
+            font-weight: 900;
+            font-style: italic;
+            color: #e8192c;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            line-height: 1;
+            text-shadow: 0 0 18px rgba(232, 25, 44, 0.35);
+        }
+
+        /* Nav links */
+        .s-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .s-nav-links>li {
+            position: relative;
+        }
+
+        .s-nav-links>li>a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.87rem;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: color 0.15s;
+        }
+
+        .s-nav-links>li>a:hover {
+            color: #fff;
+        }
+
+        .s-nav-links>li>a .fa-chevron-down {
+            font-size: 0.6rem;
+            opacity: 0.7;
+            transition: transform 0.2s;
+        }
+
+        .s-nav-links>li:hover>a .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        /* Dropdown */
+        .s-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            background: #1a2235;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            min-width: 200px;
+            padding: 6px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .s-nav-links>li:hover .s-dropdown {
+            display: block;
+            animation: fadeDown 0.15s ease;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .s-dropdown a {
+            display: block;
+            padding: 9px 14px;
+            color: #9ca3af;
+            font-size: 0.84rem;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .s-dropdown a:hover {
+            background: rgba(108, 63, 255, 0.18);
+            color: #fff;
+        }
+
+        /* Right section - barcha tugmalar bir qatorda */
+        .s-right-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Auth buttons */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .s-btn-kirish {
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            padding: 9px 22px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .s-btn-kirish:hover {
+            background: #4338ca;
+            transform: translateY(-1px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: #e8192c;
+            color: #fff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #c00;
+        }
+
+        /* Icon buttons */
+        .s-icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #4c3baf;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.35s ease;
+        }
+
+        .s-icon-btn.search-btn {
+            background: transparent;
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        .s-icon-btn:hover {
+            background: #5b45c9;
+        }
+
+        .s-icon-btn.search-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ====== LOGIN MODAL ====== */
+        .modal-login {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-login.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            padding: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .modal-content {
+            background: #1a2235;
+            color: #fff;
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .modal-header {
+            border-bottom-color: #2d3748;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        body.dark-mode .form-group input {
+            background: #0d1117;
+            border-color: #2d3748;
+            color: #fff;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #4338ca;
+        }
+
+        .error-msg {
+            color: #e8192c;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* ====== DARK MODE ====== */
+        body.dark-mode {
+            background: #0d1117;
+            color: #e8eaf0;
+        }
+
+        body.dark-mode .s-card {
+            background: #141b2d;
+            border-color: rgba(255, 255, 255, 0.06);
+            border-left-color: #6c3fff;
+        }
+
+        body.dark-mode .s-card-name {
+            color: #f9fafb;
+        }
+
+        body.dark-mode .s-card-group {
+            color: #9ca3af;
+        }
+
+        body.dark-mode .s-card-major {
+            color: #34d399;
+        }
+
+        body.dark-mode .s-card:hover {
+            box-shadow: 0 6px 30px rgba(108, 63, 255, 0.25);
+        }
+
+        body.dark-mode .s-card-photo {
+            background: #1e2a3a;
+        }
+
+        /* ====== CARDS SECTION ====== */
+        .cards-section {
+            padding: 36px 0 60px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Card */
+        .s-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-left: 4px solid #6c3fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: stretch;
+            overflow: hidden;
+            text-decoration: none !important;
+            transition: box-shadow 0.2s, transform 0.2s, background 0.35s, border-color 0.3s;
+        }
+
+        .s-card:hover {
+            box-shadow: 0 6px 28px rgba(108, 63, 255, 0.16);
+            transform: translateY(-2px);
+        }
+
+        /* Photo */
+        .s-card-photo {
+            flex-shrink: 0;
+            width: 135px;
+            background: #f3f4f6;
+            overflow: hidden;
+            transition: background 0.35s;
+        }
+
+        .s-card-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Content */
+        .s-card-body {
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .s-card-major {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #16a34a;
+            margin: 0;
+        }
+
+        .s-card-name {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #111827;
+            margin: 0;
+            line-height: 1.25;
+            transition: color 0.25s;
+        }
+
+        .s-card-group {
+            font-size: 0.82rem;
+            color: #6b7280;
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        .s-card-link {
+            font-size: 0.82rem;
+            color: #6c3fff;
+            font-weight: 500;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width:900px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width:768px) {
+            .s-nav-links {
+                display: none;
+            }
+
+            .s-navbar {
+                padding: 0 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="s-navbar">
+        <a class="s-logo" href="#">
+            <img class="s-logo-img" src="https://sensorika.academy/templates/sensorika/images/logo.png" alt="Sensorika"
+                onerror="this.style.display='none'">
+            <span class="s-logo-text">SENSORIKA</span>
+        </a>
+
+        <ul class="s-nav-links">
+            <li><a href="#">Bosh Sahifa</a></li>
+            <li>
+                <a href="#">Kurslar <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="s-dropdown">
+                    <a href="#">Frontend (React & Next.js)</a>
+                    <a href="#">Backend (Python & Go)</a>
+                    <a href="#">Fullstack Dasturlash</a>
+                    <a href="#">Mobile (Flutter & Swift)</a>
+                    <a href="#">UI/UX Lab Dizayn</a>
+                    <a href="#">Kiberxavfsizlik asoslari</a>
+                    <a href="#">Data Science & Analitika</a>
+                    <a href="#">SMM va Raqamli Marketing</a>
+                    <a href="#">O'yin yaratish (Unity)</a>
+                    <a href="#">QA Manual & Auto</a>
+                </div>
+            </li>
+            <li>
+                <a href="#">Neyrotarmoqlar <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="s-dropdown">
+                    <a href="#">ChatGPT Professional</a>
+                    <a href="#">Midjourney & DALL-E 3</a>
+                    <a href="#">Sora (Video generatsiya)</a>
+                    <a href="#">Stable Diffusion</a>
+                    <a href="#">AI Ovoz va Musiqa</a>
+                    <a href="#">Biznesni avtomatlashtirish</a>
+                </div>
+            </li>
+            <li>
+                <a href="#">Kasblar <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="s-dropdown">
+                    <a href="#">Prompt Engineer</a>
+                    <a href="#">Cloud Architect</a>
+                    <a href="#">Blockchain Developer</a>
+                    <a href="#">No-code Developer</a>
+                    <a href="#">AI Solutions Architect</a>
+                    <a href="#">Cyber Security Specialist</a>
+                    <a href="#">DevOps Engineer</a>
+                </div>
+            </li>
+            <li>
+                <a href="#">Bitiruvchilar <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="s-dropdown">
+                    <a href="#">Top Ishga Joylashganlar</a>
+                    <a href="#">Muvaffaqiyatli Keyslar</a>
+                    <a href="#">Portfolio Galereyasi</a>
+                    <a href="#">Hammasi</a>
+                </div>
+            </li>
+            <li>
+                <a href="#">Menyu <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="s-dropdown">
+                    <a href="#">Akademiya haqida</a>
+                    <a href="#">Bo'sh ish o'rinlari</a>
+                    <a href="#">Hamkorlik bo'limi</a>
+                    <a href="#">Blog ва Yangiliklar</a>
+                    <a href="#">Yordam markazi</a>
+                </div>
+            </li>
+            <li>
+                <a href="#">Filiallar <i class="fa-solid fa-chevron-down"></i></a>
+                <div class="s-dropdown">
+                    <a href="#">Toshkent (Bosh ofis)</a>
+                    <a href="#">Samarqand Markazi</a>
+                    <a href="#">Buxoro IT Hub</a>
+                    <a href="#">Farg'ona Smart City</a>
+                    <a href="#">Andijon Digital Park</a>
+                    <a href="#">Namangan Filiali</a>
+                </div>
+            </li>
+        </ul>
+
+        <!-- Barcha tugmalar bir qatorda -->
+        <div class="s-right-section">
+            <div class="auth-buttons" id="authButtons">
+                <button class="s-btn-kirish" id="loginBtn">Kirish</button>
+            </div>
+            <button class="s-icon-btn search-btn" title="Qidirish">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button class="s-icon-btn" id="themeBtn" onclick="toggleTheme()" title="Tema o'zgartirish">
+                <i class="fa-regular fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="loginModal" class="modal-login">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Kirish</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Username kiriting">
+                </div>
+                <div class="form-group">
+                    <label>Parol</label>
+                    <input type="password" id="password" placeholder="Parol kiriting">
+                </div>
+                <button class="login-btn" id="sendBtn">Kirish</button>
+                <div id="errorMsg" class="error-msg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CARDS ===== -->
+    <div class="cards-section">
+        <div class="container">
+            <div class="cards-grid" id="cardsGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  Students ma'lumotlari
+        // ============================================================
+        const Students = [
+            {
+                id: 1,
+                major: "Python dasturlash",
+                fio: "BATUROV SAMIR SUXROB O'G'LI",
+                group: "PYTHON 36 - guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_52_2026-03-04_07-57-25.webp"
+            },
+            {
+                id: 2,
+                major: "Python dasturlash",
+                fio: "VALIJONOV ULUG'BEK",
+                group: "PYTHON 36 - guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_67_2026-03-04_07-57-25.webp"
+            },
+            {
+                id: 3,
+                major: "Python dasturlash",
+                fio: "GASANOV ARTYOM",
+                group: "PYTHON 36 - guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_37_2026-03-04_07-57-25.webp"
+            },
+            {
+                id: 4,
+                major: "Python dasturlash",
+                fio: "VAHOBOV ISROIL",
+                group: "PYTHON 36 - guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_19_2026-03-04_07-57-25.webp"
+            },
+            {
+                id: 5,
+                major: "Python dasturlash",
+                fio: "ZIYODULLAYEV JAHONGIR",
+                group: "PYTHON 36 - guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-03/thumbs/photo_4_2026-03-04_07-57-25.webp"
+            },
+            {
+                id: 6,
+                major: "Kompyuter savodxonligi",
+                fio: "XOLMO'MINOV MARUFJON",
+                group: "Tezkor Kompyuter savodxonligi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_2_2026-02-28_16-49-52.webp"
+            },
+            {
+                id: 7,
+                major: "Kompyuter savodxonligi",
+                fio: "URINOV BOBUR",
+                group: "Tezkor Kompyuter savodxonligi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_4_2026-02-23_10-23-06.webp"
+            },
+            {
+                id: 8,
+                major: "Kompyuter savodxonligi",
+                fio: "RAVSHANOV ERKINJON",
+                group: "Tezkor Kompyuter savodxonligi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_3_2026-02-23_10-23-06.webp"
+            },
+            {
+                id: 9,
+                major: "Kompyuter savodxonligi",
+                fio: "MUXIDDINOV TEMUR",
+                group: "Tezkor Kompyuter savodxonligi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_3_2026-02-19_10-21-48.webp"
+            },
+            {
+                id: 10,
+                major: "Kompyuter savodxonligi",
+                fio: "SADULLAYEVA SAODAT",
+                group: "Tezkor Kompyuter savodxonligi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_2026-02-13_15-48-40.webp"
+            },
+            {
+                id: 11,
+                major: "Grafik dizayn",
+                fio: "BOTIROV DOSTONBEK",
+                group: "3DsMAX guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_10_2026-02-26_17-41-08.webp"
+            },
+            {
+                id: 12,
+                major: "Grafik dizayn",
+                fio: "SHONAZAROV SHAMSIDDIN",
+                group: "3DsMAX guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/thumbs/photo_5_2026-02-26_17-41-08.webp"
+            },
+            {
+                id: 13,
+                major: "Grafik dizayn",
+                fio: "ERBUTAYEV XURSHIDJON",
+                group: "3DsMAX guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/thumbs/1771424157_photo_2026-02-13_13-52-35.webp"
+            },
+            {
+                id: 14,
+                major: "Grafik dizayn",
+                fio: "KARIMOV UMID",
+                group: "3DsMAX guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-01/medium/1768371911_photo_11_2026-01-14_11-21-31.jpg"
+            },
+            {
+                id: 15,
+                major: "Grafik dizayn",
+                fio: "ABDURAIMOV BEXRUZJON",
+                group: "3DsMAX guruh bitiruvchisi",
+                rasm: "https://sensorika.academy/uploads/posts/2026-02/medium/1770467514_photo_6_2026-02-07_17-30-22.jpg"
+            }
+        ];
+
+        // Users ma'lumotlari
+        const Users = [
+            {
+                id: 1,
+                username: "admin",
+                password: "admin123",
+                role: "admin"
+            },
+            {
+                id: 2,
+                username: "Iroda",
+                password: "9696",
+                role: "user"
+            }
+        ];
+
+        // ============================================================
+        //  KARTALARNI CHIQARISH
+        // ============================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.getElementById("cardsGrid");
+            Students.forEach(student => {
+                const a = document.createElement("a");
+                a.href = "#";
+                a.className = "s-card";
+                a.innerHTML = `
+                    <div class="s-card-photo">
+                        <img src="${student.rasm}" alt="${student.fio}">
+                    </div>
+                    <div class="s-card-body">
+                        <p class="s-card-major">${student.major}</p>
+                        <h5 class="s-card-name">${student.fio}</h5>
+                        <p class="s-card-group">${student.group}</p>
+                        <span class="s-card-link">O'quvchi haqida &rarr;</span>
+                    </div>
+                `;
+                grid.appendChild(a);
+            });
+        });
+
+        // ============================================================
+        //  LOGIN MODAL FUNKSIYALARI
+        // ============================================================
+        const loginModal = document.getElementById("loginModal");
+        let loginBtn = document.getElementById("loginBtn");
+        const closeModal = document.getElementById("closeModal");
+        const sendBtn = document.getElementById("sendBtn");
+        const errorMsg = document.getElementById("errorMsg");
+        const authButtons = document.getElementById("authButtons");
+
+        // Modalni ochish
+        function openModal() {
+            if (loginModal) loginModal.classList.add("show");
+        }
+
+        if (loginBtn) {
+            loginBtn.onclick = openModal;
+        }
+
+        // Modalni yopish
+        if (closeModal) {
+            closeModal.onclick = () => {
+                loginModal.classList.remove("show");
+                if (errorMsg) errorMsg.textContent = "";
+                const usernameInput = document.getElementById("username");
+                const passwordInput = document.getElementById("password");
+                if (usernameInput) usernameInput.value = "";
+                if (passwordInput) passwordInput.value = "";
+            };
+        }
+
+        // Modal tashqarisiga bosganda yopish
+        window.onclick = (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.remove("show");
+                if (errorMsg) errorMsg.textContent = "";
+            }
+        };
+
+        // Login qilish
+        if (sendBtn) {
+            sendBtn.addEventListener("click", () => {
+                let username = document.getElementById("username").value.trim();
+                let password = document.getElementById("password").value.trim();
+                let found = false;
+
+                Users.forEach(u => {
+                    if (username === u.username && password === u.password) {
+                        found = true;
+                        console.log("Akkauntga kirildi");
+                        localStorage.setItem("username", username);
+                        localStorage.setItem("password", password);
+                        updateAuthUI();
+                        loginModal.classList.remove("show");
+                        if (errorMsg) errorMsg.textContent = "";
+                        const usernameInput = document.getElementById("username");
+                        const passwordInput = document.getElementById("password");
+                        if (usernameInput) usernameInput.value = "";
+                        if (passwordInput) passwordInput.value = "";
+                    }
+                });
+
+                if (!found && errorMsg) {
+                    errorMsg.textContent = "Username yoki parol xato!";
+                }
+            });
+        }
+
+        // UI ni yangilash (kirgan/chiqqan holat)
+        function updateAuthUI() {
+            let username = localStorage.getItem("username");
+            let password = localStorage.getItem("password");
+
+            if (username && password) {
+                authButtons.innerHTML = `
+                    <div class="user-info">
+                        <span class="user-name">${username}</span>
+                        <button class="logout-btn" id="logoutBtn">Chiqish</button>
+                    </div>
+                `;
+                const logoutBtn = document.getElementById("logoutBtn");
+                if (logoutBtn) {
+                    logoutBtn.addEventListener("click", () => {
+                        localStorage.removeItem("username");
+                        localStorage.removeItem("password");
+                        updateAuthUI();
+                    });
+                }
+            } else {
+                authButtons.innerHTML = `<button class="s-btn-kirish" id="loginBtn">Kirish</button>`;
+                const newLoginBtn = document.getElementById("loginBtn");
+                if (newLoginBtn) {
+                    newLoginBtn.onclick = openModal;
+                }
+            }
+        }
+
+        // Sahifa yuklanganda UI ni tekshirish
+        document.addEventListener("DOMContentLoaded", () => {
+            updateAuthUI();
+        });
+
+        // ============================================================
+        //  DARK / LIGHT TOGGLE
+        // ============================================================
+        const themeBtn = document.getElementById("themeBtn");
+        const themeIcon = document.getElementById("themeIcon");
+
+        if (localStorage.getItem("s-theme") === "dark") applyDark();
+
+        function toggleTheme() {
+            document.body.classList.contains("dark-mode") ? applyLight() : applyDark();
+        }
+        function applyDark() {
+            document.body.classList.add("dark-mode");
+            if (themeIcon) themeIcon.className = "fa-solid fa-sun";
+            localStorage.setItem("s-theme", "dark");
+            if (themeBtn) {
+                themeBtn.style.transform = "rotate(360deg)";
+                setTimeout(() => themeBtn.style.transform = "", 400);
+            }
+        }
+        function applyLight() {
+            document.body.classList.remove("dark-mode");
+            if (themeIcon) themeIcon.className = "fa-regular fa-moon";
+            localStorage.setItem("s-theme", "light");
+            if (themeBtn) {
+                themeBtn.style.transform = "rotate(-360deg)";
+                setTimeout(() => themeBtn.style.transform = "", 400);
+            }
+        }
+    </script>
+</body>
+
+</html>
